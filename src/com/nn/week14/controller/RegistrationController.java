@@ -26,7 +26,7 @@ public class RegistrationController {
 	 
 	 
 	 public RegistrationController(TextField studentIdField, TextField studentNameField, TextField courseCodeField,
-			TextField courseNameField, ComboBox<String> semesterBox, DatePicker dateField,
+			 ComboBox<String> courseNameBox, ComboBox<String> semesterBox, DatePicker dateField,
 			TableView<Registration> registrationTable, Label status, RegistrationDao regDao) {
 		this.studentIdField = studentIdField;
 		this.studentNameField = studentNameField;
