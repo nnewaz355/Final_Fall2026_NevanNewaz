@@ -1,1 +1,30 @@
-/bin/
+# Environment variables (Secrets & API keys)
+.env
+.env*
+!.env.example
+
+# Compiled Java files
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# Build tools (Maven / Gradle)
+target/
+build/
+.gradle/
+
+# IDEs (Eclipse, IntelliJ, VS Code)
+.settings/
+.metadata/
+.classpath
+.project
+bin/
+tmp/
+.idea/
+*.iml
+out/
+.vscode/
