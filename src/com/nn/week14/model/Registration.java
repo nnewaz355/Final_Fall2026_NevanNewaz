@@ -3,7 +3,7 @@ package com.nn.week14.model;
 import java.time.LocalDate;
 
 public class Registration {
-	private final int registrationId;
+	private int registrationId;
 	private final String studentId;
 	private final String studentName;
 	private final String courseCode;
@@ -22,6 +22,20 @@ public class Registration {
 		this.registrationDate = registrationDate;
 	}
 	
+	
+	//overload constructor
+	public Registration(String studentId, String studentName, String courseCode, String courseName, String semester,
+			LocalDate registrationDate) {
+		this.studentId = studentId;
+		this.studentName = studentName;
+		this.courseCode = courseCode;
+		this.courseName = courseName;
+		this.semester = semester;
+		this.registrationDate = registrationDate;
+	}
+
+
+
 	public int getRegistrationId() {
 		return registrationId;
 	}
