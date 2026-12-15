@@ -1,0 +1,49 @@
+package com.nn.week14.service;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import com.nn.week14.dao.RegistrationDao;
+import com.nn.week14.model.Registration;
+
+import javafx.application.Platform;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
+
+public class RegistrationLoaderService implements Runnable {
+	
+	private RegistrationDao regDao;
+	private TableView<Registration> regTable;
+	private Label status;
+	
+	public RegistrationLoaderService(RegistrationDao regDao, TableView<Registration> regTable, Label status) {
+		this.regDao = regDao;
+		this.regTable = regTable;
+		this.status = status;
+	}
+	
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		try {
+			List<Registration> registrations = regDao.getAllRegistrations();
+			
+			Platform.runLater(() -> {
+				regTable.getItems().setAll(registrations);
+				status.setStyle("-fx-text-fill: green;");
+				status.setText("Successfully loaded " + registrations.size() + " registrations.");
+			});
+		} catch(SQLException e) {
+			Platform.runLater(() -> {
+				status.setStyle("-fx-text-fill: red;");
+				status.setText("Database error: " + e.getMessage());
+			});
+		} catch(Exception e) {
+			Platform.runLater(() -> {
+				status.setStyle("-fx-text-fill: red;");
+				status.setText("Unexpected error: " + e.getMessage());
+			});
+		}
+	}
+
+}
