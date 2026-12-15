@@ -145,6 +145,7 @@ public class Main extends Application {
 		regDateCol.setCellValueFactory(new PropertyValueFactory<>("registrationDate"));
         registrationsTable.getColumns().addAll(regIdCol, studentIdCol, studentNameCol, courseCodeCol, courseNameCol, semesterCol, regDateCol);
         registrationsTable.setItems(registrationList);
+        registrationsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         
         VBox tablePane = new VBox(15,tableTitle, registrationsTable);
         
