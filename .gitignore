@@ -6,6 +6,7 @@ src/com/nn/week14/dao/.env
 >>>>>>> branch 'master' of https://github.com/nnewaz355/Final_Fall2026_NevanNewaz/
 .env*
 !.env.example
+src/com/nn/week14/dao/.env
 
 # Compiled Java files
 *.class
