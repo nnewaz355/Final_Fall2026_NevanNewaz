@@ -1,5 +1,6 @@
 # Environment variables (Secrets & API keys)
-.env
+*/.env
+src/com/nn/week14/dao/.env
 .env*
 !.env.example
 
