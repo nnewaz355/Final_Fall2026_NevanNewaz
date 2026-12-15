@@ -7,6 +7,13 @@ import javafx.scene.layout.BorderPane;
 
 
 public class Main extends Application {
+	
+	// UI Specifications
+	/*
+	 * Top: HBox with Title and Subtitle
+	 * Center: VBox with FormPane (VBox with GridPane and HBox with Buttons) and TablePane (HBox)
+	 * Bottom: HBox StatusLabel and ProgressIndicator
+	 */
 	@Override
 	public void start(Stage primaryStage) {
 		try {
