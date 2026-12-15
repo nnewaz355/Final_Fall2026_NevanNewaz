@@ -93,7 +93,7 @@ public class RegistrationController {
 	 }
 	 
 	 
-	 private void clearForm() {
+	 public void clearForm() {
 		 studentIdField.clear();
 	     studentNameField.clear();
 	     courseCodeField.clear();
