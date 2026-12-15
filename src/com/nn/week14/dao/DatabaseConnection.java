@@ -10,14 +10,18 @@ public class DatabaseConnection {
 	private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";
 	private static final String DB_CONNECTION = "jdbc:mysql://localhost/week14_db";
 	private static final String DB_USER = "root";
-	private static final String DB_PASSWORD = "class123";
 
 	private DatabaseConnection() {
 				
 			}
 
-	public static Connection getDBConnection() {
+	public static Connection getDBConnection() throws SQLException{
 		Connection connection = null;
+		
+		final String DB_PASSWORD = System.getenv("DB_PASSWORD");
+		if (DB_PASSWORD == null || DB_PASSWORD.isBlank()) {
+		    throw new SQLException("Environment variable for the password is not set.");
+		}
 
 		try {
 			Class.forName(DB_DRIVER);
