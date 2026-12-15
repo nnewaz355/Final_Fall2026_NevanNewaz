@@ -2,6 +2,8 @@ package application;
 	
 import java.time.LocalDate;
 
+import com.nn.week14.controller.RegistrationController;
+import com.nn.week14.dao.RegistrationDao;
 import com.nn.week14.model.Registration;
 
 import javafx.application.Application;
@@ -38,6 +40,8 @@ public class Main extends Application {
 	 * Center: VBox with FormPane (VBox with GridPane and HBox with Buttons) and TablePane (HBox)
 	 * Bottom: HBox StatusLabel and ProgressIndicator
 	 */
+	
+	
 	
 	
 	@Override
@@ -164,6 +168,13 @@ public class Main extends Application {
 		HBox.setHgrow(spacer, Priority.ALWAYS);
 		HBox footer = new HBox(10, statusLabel, spacer, workingIndicator);
 		root.setBottom(footer);
+		
+		RegistrationDao regDao = new RegistrationDao();
+		RegistrationController regController = new RegistrationController(studentIdField, studentNameField, courseCodeField, courseNameBox, semesterBox, registrationDateField, registrationsTable, statusLabel, regDao);
+		
+		registerButton.setOnAction(e -> regController.handleRegisterStudent());
+		viewButton.setOnAction(e -> regController.handleViewRegistrations());
+		clearButton.setOnAction(e -> regController.clearForm());
 		
 		// Code Fragment borrowed from Week 8 Lab; Establishing book move by preparing GUI for drawing
 		Scene scene = new Scene(root);
