@@ -17,7 +17,7 @@ public class RegistrationController {
 	 private TextField studentIdField;
 	 private TextField studentNameField;
 	 private TextField courseCodeField;
-	 private TextField courseNameField;
+	 private ComboBox<String> courseNameBox;
 	 private ComboBox<String> semesterBox;
 	 private DatePicker dateField;
 	 private TableView<Registration> registrationTable;
@@ -31,7 +31,7 @@ public class RegistrationController {
 		this.studentIdField = studentIdField;
 		this.studentNameField = studentNameField;
 		this.courseCodeField = courseCodeField;
-		this.courseNameField = courseNameField;
+		this.courseNameBox = courseNameBox;
 		this.semesterBox = semesterBox;
 		this.dateField = dateField;
 		this.registrationTable = registrationTable;
@@ -44,7 +44,7 @@ public class RegistrationController {
 			 String studentId = studentIdField.getText().trim();
 	         String studentName = studentNameField.getText().trim();
 	         String courseCode = courseCodeField.getText().trim();
-	         String courseName = courseNameField.getText().trim();
+	         String courseName = courseNameBox.getValue();
 	         String semester = semesterBox.getValue();
 	         LocalDate regDate = dateField.getValue();
 	         
@@ -97,7 +97,7 @@ public class RegistrationController {
 		 studentIdField.clear();
 	     studentNameField.clear();
 	     courseCodeField.clear();
-	     courseNameField.clear();
+	     courseNameBox.setValue(null);
 	     semesterBox.setValue(null);
 	     dateField.setValue(null);
 	 }
