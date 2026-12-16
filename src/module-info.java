@@ -4,4 +4,5 @@ module Final_Fall2026_NevanNewaz {
 	requires javafx.graphics;
 	
 	opens application to javafx.graphics, javafx.fxml;
+	opens com.nn.week14.model to javafx.base;
 }
