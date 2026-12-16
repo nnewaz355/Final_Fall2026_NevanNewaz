@@ -58,7 +58,7 @@ public class RegistrationDao {
 		List<Registration> registrations = new ArrayList<>();
 		
 		String sql = "SELECT registration_id, student_id, student_name, course_code, course_name, semester, registration_date "
-				+ "FROM course_registration ORDER BY registration_id DESC";
+				+ "FROM course_registration ORDER BY registration_id";
 		
 		try(Connection conn = DatabaseConnection.getDBConnection();
 				PreparedStatement stmt = conn.prepareStatement(sql);
