@@ -35,7 +35,7 @@ public class RegistrationLoaderService implements Runnable {
 			Platform.runLater(() -> {
 				regTable.getItems().setAll(registrations);
 				status.setStyle("-fx-text-fill: green;");
-				status.setText("Successfully loaded " + registrations.size() + " registrations.");
+				status.setText("Successfully loaded " + registrations.size() + " registration(s).");
 				progress.setVisible(false);
 			});
 		} catch(SQLException e) {
