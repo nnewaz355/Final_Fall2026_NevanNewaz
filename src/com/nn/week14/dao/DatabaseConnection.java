@@ -8,7 +8,7 @@ public class DatabaseConnection {
 	// private static final Logger logger =
 	// Logger.getLogger(Database.class.getName());
 	private static final String DB_DRIVER = "com.mysql.cj.jdbc.Driver";
-	private static final String DB_CONNECTION = "jdbc:mysql://localhost/week14_db";
+	private static final String DB_CONNECTION = "jdbc:mysql://localhost/week14";
 	private static final String DB_USER = "root";
 
 	private DatabaseConnection() {
