@@ -17,7 +17,7 @@ public class RegistrationDao {
 	public int saveRegistration(Registration reg) throws SQLException {
 		
 		String sql = "INSERT INTO course_registration"
-				+"(student_id, student_name, course_code, course_name, semester, registration date)"
+				+"(student_id, student_name, course_code, course_name, semester, registration_date)"
 				+"VALUES (?, ?, ?, ?, ?, ?)";
 		
 		//Code fragment borrowed from week 11 lab
@@ -44,6 +44,7 @@ public class RegistrationDao {
 		} catch (SQLException ex) {
 		//	logger.log(Level.SEVERE, exception.getMessage());
 			// prevent exception swallowing blunder
+			ex.printStackTrace(System.err); //identified a blunder in the DAO
 			try (Connection connection = DatabaseConnection.getDBConnection()){
 				if (null != connection) {
 					connection.rollback();
