@@ -69,7 +69,7 @@ public class RegistrationController {
 	         regDao.saveRegistration(reg);
 	         
 	         status.setStyle("-fx-text-fill: green;");
-	         status.setText("Registration saved successfully.");
+	         status.setText("Registration successful! Student "+ studentId + " has been registered for " + courseCode + ".");
 	         clearForm();
 			 
 		 	 }catch(IllegalArgumentException e) {
