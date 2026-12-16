@@ -170,7 +170,7 @@ public class Main extends Application {
 		root.setBottom(footer);
 		
 		RegistrationDao regDao = new RegistrationDao();
-		RegistrationController regController = new RegistrationController(studentIdField, studentNameField, courseCodeField, courseNameBox, semesterBox, registrationDateField, registrationsTable, statusLabel, regDao);
+		RegistrationController regController = new RegistrationController(studentIdField, studentNameField, courseCodeField, courseNameBox, semesterBox, registrationDateField, registrationsTable, statusLabel, regDao, progress);
 		
 		registerButton.setOnAction(e -> regController.handleRegisterStudent());
 		viewButton.setOnAction(e -> regController.handleViewRegistrations());

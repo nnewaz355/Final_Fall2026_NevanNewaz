@@ -10,6 +10,7 @@ import com.nn.week14.service.RegistrationLoaderService;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
@@ -23,11 +24,12 @@ public class RegistrationController {
 	 private TableView<Registration> registrationTable;
 	 private Label status;
 	 private RegistrationDao regDao = new RegistrationDao();
+	 private ProgressIndicator progress;
 	 
 	 
 	 public RegistrationController(TextField studentIdField, TextField studentNameField, TextField courseCodeField,
 			 ComboBox<String> courseNameBox, ComboBox<String> semesterBox, DatePicker dateField,
-			TableView<Registration> registrationTable, Label status, RegistrationDao regDao) {
+			TableView<Registration> registrationTable, Label status, RegistrationDao regDao, ProgressIndicator progress) {
 		this.studentIdField = studentIdField;
 		this.studentNameField = studentNameField;
 		this.courseCodeField = courseCodeField;
@@ -37,6 +39,7 @@ public class RegistrationController {
 		this.registrationTable = registrationTable;
 		this.status = status;
 		this.regDao = regDao;
+		this.progress = progress;
 	 }
 	 
 	 public void handleRegisterStudent() {
@@ -86,7 +89,7 @@ public class RegistrationController {
 		 status.setStyle("-fx-text-fill: black;");
 		 status.setText("Loading registration...");
 		 
-		 RegistrationLoaderService task = new RegistrationLoaderService(regDao, registrationTable, status);
+		 RegistrationLoaderService task = new RegistrationLoaderService(regDao, registrationTable, status, progress);
 		 Thread thread = new Thread(task);
 		 thread.setDaemon(true);
 		 thread.start();
