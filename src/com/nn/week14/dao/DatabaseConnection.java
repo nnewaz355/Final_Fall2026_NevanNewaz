@@ -34,8 +34,7 @@ public class DatabaseConnection {
 			return connection;
 		} catch (SQLException exception) {
 			// logger.log(Level.SEVERE, exception.getMessage());
+			throw exception;
 		}
-
-		return connection;
 	}
 }
